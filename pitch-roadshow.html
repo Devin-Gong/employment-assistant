@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>创业机会研究工作台｜方案路演说明书</title>
+    <style>
+      :root {
+        --primary: #7c3aed;
+        --primary-strong: #5b21b6;
+        --primary-soft: #ede9fe;
+        --cyan: #06b6d4;
+        --coral: #f43f5e;
+        --green: #059669;
+        --amber: #b45309;
+        --ink: #171324;
+        --muted: #635b76;
+        --line: #ddd7f2;
+        --surface: #ffffff;
+        --surface-soft: #fbfaff;
+        --bg: #f7f5ff;
+        --dark: #241933;
+        --radius: 8px;
+        --shadow: 0 18px 48px rgba(60, 45, 110, 0.14);
+        --measure: 1120px;
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        color: var(--ink);
+        background:
+          linear-gradient(180deg, rgba(237, 233, 254, 0.9) 0%, rgba(248, 247, 255, 0.72) 28%, #ffffff 100%);
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid rgba(124, 58, 237, 0.42);
+        outline-offset: 3px;
+      }
+
+      .top-nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(222, 216, 245, 0.88);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav-inner {
+        display: flex;
+        max-width: var(--measure);
+        min-height: 64px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border: 7px solid var(--primary);
+        border-right-color: var(--cyan);
+        border-bottom-color: var(--coral);
+        border-radius: 50%;
+      }
+
+      .nav-links {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+      }
+
+      .nav-links a {
+        min-height: 44px;
+        border-radius: 8px;
+        color: var(--muted);
+        padding: 11px 10px;
+        font-size: 14px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: var(--primary-soft);
+        color: var(--primary-strong);
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      section {
+        scroll-margin-top: 88px;
+      }
+
+      .wrap {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: 72px 0 40px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        min-height: 32px;
+        align-items: center;
+        border: 1px solid rgba(124, 58, 237, 0.22);
+        border-radius: 999px;
+        background: rgba(237, 233, 254, 0.68);
+        color: var(--primary-strong);
+        padding: 5px 12px;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 820px;
+        margin-bottom: 18px;
+        font-size: clamp(38px, 5.2vw, 72px);
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+
+      .hero-lead {
+        max-width: 710px;
+        margin-bottom: 24px;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 28px 0;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 11px 16px;
+        font-weight: 900;
+      }
+
+      .button.primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 12px 26px rgba(124, 58, 237, 0.22);
+      }
+
+      .button.secondary {
+        border-color: rgba(124, 58, 237, 0.24);
+        background: #fff;
+        color: var(--primary-strong);
+      }
+
+      .hero-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 760px;
+      }
+
+      .fact {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.76);
+        padding: 14px;
+      }
+
+      .fact strong {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--ink);
+        font-size: 18px;
+        line-height: 1.3;
+      }
+
+      .fact span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .demo-panel {
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+
+      .demo-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+
+      .demo-head strong,
+      .demo-card strong,
+      .score-card strong {
+        display: block;
+        line-height: 1.35;
+      }
+
+      .demo-head span,
+      .demo-card span,
+      .score-card span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .signal-map {
+        width: 100%;
+        height: auto;
+        margin: 16px 0 10px;
+      }
+
+      .demo-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .demo-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        padding: 12px;
+      }
+
+      .score {
+        display: inline-flex;
+        min-width: 64px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: var(--primary-soft);
+        color: var(--primary-strong);
+        font-weight: 900;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .section.dark {
+        margin: 40px 0;
+        background: var(--dark);
+        color: #fff;
+      }
+
+      .section.dark .section-kicker,
+      .section.dark .section-lead,
+      .section.dark .muted-text {
+        color: rgba(255, 255, 255, 0.74);
+      }
+
+      .section-kicker {
+        color: var(--primary-strong);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        max-width: 820px;
+        margin-bottom: 14px;
+        font-size: clamp(28px, 3.6vw, 46px);
+        line-height: 1.16;
+        letter-spacing: 0;
+      }
+
+      .section-lead {
+        max-width: 790px;
+        margin-bottom: 26px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .grid-3,
+      .grid-4,
+      .grid-2 {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: 0 12px 28px rgba(44, 33, 80, 0.08);
+        padding: 18px;
+      }
+
+      .dark .card {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+
+      .card h3 {
+        margin-bottom: 8px;
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+      }
+
+      .dark .card p,
+      .dark .card li {
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .tag {
+        display: inline-flex;
+        min-height: 28px;
+        align-items: center;
+        border-radius: 999px;
+        margin-bottom: 14px;
+        background: var(--primary-soft);
+        color: var(--primary-strong);
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .tag.cyan {
+        background: rgba(6, 182, 212, 0.12);
+        color: #075c6b;
+      }
+
+      .tag.coral {
+        background: rgba(244, 63, 94, 0.12);
+        color: #9f1239;
+      }
+
+      .tag.green {
+        background: rgba(5, 150, 105, 0.12);
+        color: #046c4e;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        counter-reset: flow;
+      }
+
+      .flow-step {
+        position: relative;
+        min-height: 176px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+        padding: 16px;
+      }
+
+      .flow-step::before {
+        counter-increment: flow;
+        content: counter(flow);
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-bottom: 14px;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 900;
+      }
+
+      .flow-step h3 {
+        margin-bottom: 8px;
+        font-size: 18px;
+      }
+
+      .example-card {
+        display: flex;
+        min-height: 100%;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .example-meta {
+        display: grid;
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .meta-row {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .meta-row strong {
+        color: var(--ink);
+      }
+
+      .score-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .score-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        padding: 14px;
+      }
+
+      .bar-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .bar-row {
+        display: grid;
+        gap: 6px;
+      }
+
+      .bar-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .bar {
+        height: 10px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #ece7f7;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--primary);
+      }
+
+      .bar.cyan span {
+        background: var(--cyan);
+      }
+
+      .bar.green span {
+        background: var(--green);
+      }
+
+      .bar.coral span {
+        background: var(--coral);
+      }
+
+      .compare {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .compare h3 {
+        margin-bottom: 4px;
+      }
+
+      .compare .against {
+        border: 1px solid rgba(244, 63, 94, 0.18);
+        background: rgba(244, 63, 94, 0.06);
+      }
+
+      .compare .better {
+        border: 1px solid rgba(5, 150, 105, 0.18);
+        background: rgba(5, 150, 105, 0.06);
+      }
+
+      .business-card {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 260px;
+      }
+
+      .price-line {
+        border-top: 1px solid var(--line);
+        margin-top: 16px;
+        padding-top: 14px;
+        color: var(--primary-strong);
+        font-weight: 900;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .timeline-card {
+        position: relative;
+        border-top: 4px solid var(--primary);
+      }
+
+      .timeline-card:nth-child(2) {
+        border-top-color: var(--cyan);
+      }
+
+      .timeline-card:nth-child(3) {
+        border-top-color: var(--green);
+      }
+
+      .ask-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+        gap: 20px;
+        align-items: center;
+        border: 1px solid rgba(124, 58, 237, 0.22);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      .ask-list {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .ask-list li {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        padding: 12px;
+      }
+
+      .foot {
+        border-top: 1px solid var(--line);
+        padding: 28px 0 44px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .muted-text {
+        color: var(--muted);
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
+      .print-action {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 20;
+        min-height: 44px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--primary);
+        color: #fff;
+        padding: 10px 14px;
+        font-weight: 900;
+        box-shadow: 0 16px 34px rgba(124, 58, 237, 0.24);
+        cursor: pointer;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .score-grid,
+        .ask-panel,
+        .compare {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-4,
+        .grid-3,
+        .timeline {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .flow {
+          grid-template-columns: 1fr;
+        }
+
+        .flow-step {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav-inner {
+          display: grid;
+          gap: 10px;
+          min-height: 92px;
+          padding: 12px 16px;
+        }
+
+        .nav-links {
+          width: 100%;
+        }
+
+        .wrap {
+          padding: 0 16px;
+        }
+
+        .hero {
+          padding-top: 42px;
+        }
+
+        h1 {
+          font-size: 38px;
+        }
+
+        .hero-lead,
+        .section-lead {
+          font-size: 16px;
+        }
+
+        .hero-facts,
+        .grid-4,
+        .grid-3,
+        .grid-2,
+        .timeline {
+          grid-template-columns: 1fr;
+        }
+
+        .demo-card {
+          grid-template-columns: 1fr;
+        }
+
+        .print-action {
+          display: none;
+        }
+      }
+
+      @media print {
+        .top-nav,
+        .print-action {
+          display: none;
+        }
+
+        body {
+          background: #fff;
+        }
+
+        section {
+          break-inside: avoid;
+          scroll-margin-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="top-nav" aria-label="路演说明书导航">
+      <div class="nav-inner">
+        <a class="brand" href="#hero" aria-label="返回开场">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>创业机会研究工作台</span>
+        </a>
+        <div class="nav-links">
+          <a href="#pain">痛点</a>
+          <a href="#solution">方案</a>
+          <a href="#workflow">流程</a>
+          <a href="#examples">案例</a>
+          <a href="#moat">差异化</a>
+          <a href="#business">商业化</a>
+          <a href="#roadmap">路线图</a>
+          <a href="#ask">合作</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">Investor Roadshow Memo</span>
+            <h1>从新成立公司里发现创业机会</h1>
+            <p class="hero-lead">
+              用每天新增企业信号，识别正在升温的行业主题，再结合个人画像生成可验证、可追溯的创业方向。
+              第一阶段服务产品经理、策略人、独立创业者和小团队，把“我该做什么”变成有证据的研究流程。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#solution">查看产品方案</a>
+              <a class="button secondary" href="#examples">查看示例输出</a>
+            </div>
+            <div class="hero-facts" aria-label="核心判断">
+              <div class="fact">
+                <strong>早期信号</strong>
+                <span>公司名、成立日期、城市、经营范围和关键词，比行业报告更早出现。</span>
+              </div>
+              <div class="fact">
+                <strong>个人适配</strong>
+                <span>同一机会对不同人启动难度不同，系统用画像解释适配分。</span>
+              </div>
+              <div class="fact">
+                <strong>证据闭环</strong>
+                <span>每个建议回到样本公司、来源片段、评分拆解和置信度。</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="demo-panel" aria-label="产品机制示意">
+            <div class="demo-head">
+              <div>
+                <strong>信号到行动的研究链路</strong>
+                <span>基于当前 MVP 的工作台能力</span>
+              </div>
+              <span class="score">MVP</span>
+            </div>
+            <svg class="signal-map" viewBox="0 0 520 260" role="img" aria-label="从公司信号到机会榜、个人适配和证据顾问的流程图">
+              <rect x="12" y="22" width="128" height="70" rx="8" fill="#ede9fe" stroke="#7c3aed"></rect>
+              <text x="76" y="52" text-anchor="middle" fill="#241933" font-size="15" font-weight="700">新成立公司</text>
+              <text x="76" y="75" text-anchor="middle" fill="#635b76" font-size="12">城市/经营范围/标签</text>
+              <rect x="196" y="22" width="128" height="70" rx="8" fill="#ecfeff" stroke="#06b6d4"></rect>
+              <text x="260" y="52" text-anchor="middle" fill="#241933" font-size="15" font-weight="700">机会引擎</text>
+              <text x="260" y="75" text-anchor="middle" fill="#635b76" font-size="12">热度/关键词/空白</text>
+              <rect x="380" y="22" width="128" height="70" rx="8" fill="#f0fdf4" stroke="#059669"></rect>
+              <text x="444" y="52" text-anchor="middle" fill="#241933" font-size="15" font-weight="700">行业机会榜</text>
+              <text x="444" y="75" text-anchor="middle" fill="#635b76" font-size="12">可排序可追溯</text>
+              <rect x="104" y="162" width="140" height="76" rx="8" fill="#fff7ed" stroke="#f43f5e"></rect>
+              <text x="174" y="193" text-anchor="middle" fill="#241933" font-size="15" font-weight="700">个人画像</text>
+              <text x="174" y="216" text-anchor="middle" fill="#635b76" font-size="12">经历/资源/排除项</text>
+              <rect x="300" y="162" width="140" height="76" rx="8" fill="#ffffff" stroke="#7c3aed"></rect>
+              <text x="370" y="193" text-anchor="middle" fill="#241933" font-size="15" font-weight="700">适合我的创业方向</text>
+              <text x="370" y="216" text-anchor="middle" fill="#635b76" font-size="12">适配分/雷达图/验证动作</text>
+              <path d="M140 57 H196" stroke="#7c3aed" stroke-width="3" fill="none"></path>
+              <path d="M324 57 H380" stroke="#06b6d4" stroke-width="3" fill="none"></path>
+              <path d="M444 92 C444 126 410 136 388 162" stroke="#059669" stroke-width="3" fill="none"></path>
+              <path d="M244 200 H300" stroke="#f43f5e" stroke-width="3" fill="none"></path>
+              <path d="M260 92 C260 130 210 132 184 162" stroke="#7c3aed" stroke-width="3" fill="none" stroke-dasharray="6 6"></path>
+            </svg>
+            <div class="demo-stack">
+              <div class="demo-card">
+                <div>
+                  <strong>AI销售/私域工具</strong>
+                  <span>深圳、杭州出现智能客服、智能外呼、CRM 插件样本。</span>
+                </div>
+                <span class="score">83</span>
+              </div>
+              <div class="demo-card">
+                <div>
+                  <strong>垂直兴趣社区的破冰工具</strong>
+                  <span>匹配 Soul App 推荐广场策略产品经理的社交、推荐、转化经验。</span>
+                </div>
+                <span class="score">Fit</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="pain">
+        <div class="wrap">
+          <p class="section-kicker">Problem</p>
+          <h2 class="section-title">创业机会发现仍然太依赖经验、圈层和滞后信息。</h2>
+          <p class="section-lead">
+            早期创业者并不缺想法，缺的是一种低成本、可追溯、能结合自身条件的机会研究方法。
+          </p>
+          <div class="grid-3">
+            <article class="card">
+              <span class="tag coral">信息太晚</span>
+              <h3>看到报告时，窗口已经变窄</h3>
+              <p>行业报告、爆款案例和融资新闻常常在供给开始拥挤后才被广泛传播，普通创业者很难在早期形成判断。</p>
+            </article>
+            <article class="card">
+              <span class="tag">判断太虚</span>
+              <h3>通用建议无法解释证据</h3>
+              <p>大量 AI 创业建议能给标题，却说不清样本来自哪里、哪些关键词升温、置信度为什么高或低。</p>
+            </article>
+            <article class="card">
+              <span class="tag cyan">不够个人化</span>
+              <h3>机会好，不代表我适合做</h3>
+              <p>同一个方向，对有社交产品经验的人和有供应链资源的人是两种完全不同的启动难度。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dark" id="solution">
+        <div class="wrap">
+          <p class="section-kicker">Solution</p>
+          <h2 class="section-title">把新成立公司信号，转成可行动的创业机会研究。</h2>
+          <p class="section-lead">
+            创业机会研究工作台不是给一个灵感标题，而是把事实样本、机会评分、个人适配和证据链连成闭环。
+          </p>
+          <div class="grid-4">
+            <article class="card">
+              <span class="tag">Company Signal</span>
+              <h3>公司信号层</h3>
+              <p>采集城市、成立日期、经营范围、标签、来源片段和注册资本，形成可分析样本。</p>
+            </article>
+            <article class="card">
+              <span class="tag cyan">Opportunity Engine</span>
+              <h3>机会引擎</h3>
+              <p>按主题聚类，计算行业热度、新趋势关键词和机会空白，输出行业机会榜。</p>
+            </article>
+            <article class="card">
+              <span class="tag green">Fit Engine</span>
+              <h3>适配引擎</h3>
+              <p>读取经历、能力、资源、兴趣、排除项和创业约束，生成适合我的创业方向。</p>
+            </article>
+            <article class="card">
+              <span class="tag coral">Evidence Advisor</span>
+              <h3>研究顾问</h3>
+              <p>围绕机会和 idea 追问，回答必须引用样本公司、评分拆解和证据链。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="wrap">
+          <p class="section-kicker">Product Workflow</p>
+          <h2 class="section-title">从个人画像到 7 天验证计划，形成一个完整研究闭环。</h2>
+          <p class="section-lead">
+            当前 MVP 聚焦北京、上海、深圳、杭州、成都，使用今日新增和最近 30 天窗口，支持政务/信用公示公开页与第三方企业公开页的组合信号。
+          </p>
+          <div class="flow">
+            <article class="flow-step">
+              <h3>输入个人画像</h3>
+              <p class="muted-text">职业经历、项目经验、能力、资源、兴趣、排除项和创业约束。</p>
+            </article>
+            <article class="flow-step">
+              <h3>选择城市窗口</h3>
+              <p class="muted-text">默认五城和 30 天趋势窗口，适合发现区域内升温主题。</p>
+            </article>
+            <article class="flow-step">
+              <h3>清洗公司信号</h3>
+              <p class="muted-text">标准化公司名、城市、经营范围、关键词和来源可信度。</p>
+            </article>
+            <article class="flow-step">
+              <h3>生成双榜</h3>
+              <p class="muted-text">左侧是行业机会榜，右侧是适合我的创业方向。</p>
+            </article>
+            <article class="flow-step">
+              <h3>追问证据</h3>
+              <p class="muted-text">通过研究顾问追问原因、短板、竞品和第一步验证动作。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="examples">
+        <div class="wrap">
+          <p class="section-kicker">Example Output</p>
+          <h2 class="section-title">MVP 已能把样本公司转成四类创业切入点。</h2>
+          <p class="section-lead">
+            这些示例来自当前项目 seed data，用于展示输出形态：机会主题、代表样本、创业切入点、第一步验证动作。
+          </p>
+          <div class="grid-4">
+            <article class="card example-card">
+              <span class="tag">AI销售/私域工具</span>
+              <h3>面向中小商家的私域运营助手</h3>
+              <p>智能客服、智能外呼、CRM 插件和私域复盘正在形成相近供给。</p>
+              <div class="example-meta">
+                <div class="meta-row"><strong>代表样本：</strong>深圳星流智能科技、杭州云客增长科技</div>
+                <div class="meta-row"><strong>验证动作：</strong>7 天访谈 20 个中小商家，验证获客文案和私域复盘工具试用意愿。</div>
+              </div>
+            </article>
+            <article class="card example-card">
+              <span class="tag cyan">情绪陪伴/社交应用</span>
+              <h3>垂直兴趣社区的破冰工具</h3>
+              <p>AI 陪伴、兴趣社区、虚拟互动内容和破冰脚本出现早期聚合。</p>
+              <div class="example-meta">
+                <div class="meta-row"><strong>代表样本：</strong>北京心屿互动科技、杭州伴聊智能科技</div>
+                <div class="meta-row"><strong>验证动作：</strong>搭建破冰脚本原型，邀请 30 名目标用户测试开场成功率。</div>
+              </div>
+            </article>
+            <article class="card example-card">
+              <span class="tag green">银发健康服务</span>
+              <h3>面向子女决策的轻量陪诊协调工具</h3>
+              <p>陪诊、社区康养、健康咨询和上门服务调度正在城市样本中出现。</p>
+              <div class="example-meta">
+                <div class="meta-row"><strong>代表样本：</strong>上海银龄康护服务、成都邻里康养科技</div>
+                <div class="meta-row"><strong>验证动作：</strong>访谈 10 个有陪诊需求的家庭，确认决策人、预算和履约顾虑。</div>
+              </div>
+            </article>
+            <article class="card example-card">
+              <span class="tag coral">跨境经营工具</span>
+              <h3>小卖家的跨境投放素材诊断工具</h3>
+              <p>跨境广告优化、短视频素材分析和运营看板适合轻量工具切入。</p>
+              <div class="example-meta">
+                <div class="meta-row"><strong>代表样本：</strong>北京跨境云帆科技、深圳越界科技</div>
+                <div class="meta-row"><strong>验证动作：</strong>找 15 个小卖家试用素材诊断表，验证是否提升投放判断效率。</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="moat">
+        <div class="wrap">
+          <p class="section-kicker">Differentiation</p>
+          <h2 class="section-title">差异化不在“会生成建议”，而在“建议能回到事实样本”。</h2>
+          <div class="score-grid">
+            <article class="card">
+              <h3>当前种子画像</h3>
+              <p class="muted-text">Soul App 推荐广场策略产品经理，具备推荐策略、社交产品、双向私聊转化、用户分层和数据分析经验。</p>
+              <div class="bar-list" aria-label="适配解释示意">
+                <div class="bar-row">
+                  <div class="bar-label"><span>机会强度</span><span>83</span></div>
+                  <div class="bar"><span style="width: 83%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>兴趣契合</span><span>81</span></div>
+                  <div class="bar cyan"><span style="width: 81%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>经验复用</span><span>88</span></div>
+                  <div class="bar green"><span style="width: 88%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>资源可达</span><span>70</span></div>
+                  <div class="bar coral"><span style="width: 70%"></span></div>
+                </div>
+              </div>
+            </article>
+            <div class="compare">
+              <article class="card against">
+                <h3>替代方案</h3>
+                <ul>
+                  <li>行业报告：更宏观，但经常滞后。</li>
+                  <li>通用 AI 建议：能发散，但证据链弱。</li>
+                  <li>工商数据平台：能查公司，但不生成个人行动计划。</li>
+                </ul>
+              </article>
+              <article class="card better">
+                <h3>我们的工作台</h3>
+                <ul>
+                  <li>更早：从新增供给信号观察市场动作。</li>
+                  <li>更细：聚类到关键词、人群、城市和场景。</li>
+                  <li>更可用：输出适合我的创业方向、短板和第一步验证动作。</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dark" id="business">
+        <div class="wrap">
+          <p class="section-kicker">Business Model</p>
+          <h2 class="section-title">从个人订阅切入，扩展到创业组织和研究服务。</h2>
+          <p class="section-lead">
+            先用清晰付费对象验证价值，再把可配置数据源、行业监控和报告能力产品化。
+          </p>
+          <div class="grid-3">
+            <article class="card business-card">
+              <div>
+                <span class="tag">Personal Pro</span>
+                <h3>个人创业者订阅</h3>
+                <p>城市/行业监控、机会榜、个人适配报告、证据顾问和 7 天验证计划。</p>
+              </div>
+              <div class="price-line">价值点：降低选题和验证成本</div>
+            </article>
+            <article class="card business-card">
+              <div>
+                <span class="tag cyan">Studio/Incubator</span>
+                <h3>创业工作室与孵化器</h3>
+                <p>按席位或项目付费，用于选题池、项目孵化、导师评审和阶段复盘。</p>
+              </div>
+              <div class="price-line">价值点：提升项目筛选效率</div>
+            </article>
+            <article class="card business-card">
+              <div>
+                <span class="tag green">Research API/Report</span>
+                <h3>策略研究与数据服务</h3>
+                <p>为研究团队提供行业信号报告、垂直主题监控和可配置数据源接口。</p>
+              </div>
+              <div class="price-line">价值点：形成持续信号订阅</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="roadmap">
+        <div class="wrap">
+          <p class="section-kicker">Roadmap</p>
+          <h2 class="section-title">12 个月内，从单人工具走向机会信号网络。</h2>
+          <div class="timeline">
+            <article class="card timeline-card">
+              <span class="tag">0-3 个月</span>
+              <h3>MVP 打磨</h3>
+              <ul>
+                <li>完成种子用户访谈。</li>
+                <li>接入更稳定的数据源。</li>
+                <li>校准机会评分和适配评分。</li>
+              </ul>
+            </article>
+            <article class="card timeline-card">
+              <span class="tag cyan">3-6 个月</span>
+              <h3>报告与协作</h3>
+              <ul>
+                <li>扩展城市和行业主题。</li>
+                <li>生成周报、月报和导出材料。</li>
+                <li>加入团队协作、评论和项目看板。</li>
+              </ul>
+            </article>
+            <article class="card timeline-card">
+              <span class="tag green">6-12 个月</span>
+              <h3>合作网络</h3>
+              <ul>
+                <li>建立行业监控网络。</li>
+                <li>开放 API 与报告合作。</li>
+                <li>服务孵化器和创业社区解决方案。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ask">
+        <div class="wrap">
+          <div class="ask-panel">
+            <div>
+              <p class="section-kicker">Partnership Ask</p>
+              <h2 class="section-title">现在需要的是种子用户、数据源合作和方法论共建。</h2>
+              <p class="section-lead">
+                这是一套先从真实自用场景切入、再向创业组织扩展的机会研究基础设施。
+              </p>
+            </div>
+            <ul class="ask-list" aria-label="合作诉求">
+              <li><strong>种子用户：</strong>寻找 50-100 名产品/策略/独立创业者，验证机会榜和个人适配报告的使用价值。</li>
+              <li><strong>数据合作：</strong>寻找企业公开信息、行业标签、创业社区和孵化器侧的数据源与场景合作。</li>
+              <li><strong>方法论共建：</strong>寻找愿意一起校准机会评分、适配评分和 7 天验证计划的早期伙伴。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <strong>创业机会研究工作台</strong>
+        <span>｜基于当前项目 MVP 生成的方案路演说明书。页面可直接打开、投屏或打印。</span>
+      </div>
+    </footer>
+
+    <button class="print-action" type="button" onclick="window.print()">打印/导出</button>
+
+    <script>
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!visible) return;
+          for (const link of navLinks) {
+            link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+          }
+        },
+        { rootMargin: "-20% 0px -65% 0px", threshold: [0.1, 0.25, 0.5] },
+      );
+
+      for (const section of sections) observer.observe(section);
+    </script>
+  </body>
+</html>

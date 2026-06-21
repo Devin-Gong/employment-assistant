@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   try {
     const input = analysisRunRequestSchema.parse(await request.json());
     const result = await runAnalysis(input);
-    saveAnalysisResult(result);
+    await saveAnalysisResult(result);
     return NextResponse.json(result);
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Analysis failed" }, { status: 400 });

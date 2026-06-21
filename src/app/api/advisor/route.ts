@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
     const body = advisorRouteRequestSchema.parse(await request.json());
-    const result = getAnalysisResult(body.analysisId);
+    const result = await getAnalysisResult(body.analysisId);
     if (!result) {
       return NextResponse.json({ error: "Analysis result not found" }, { status: 404 });
     }

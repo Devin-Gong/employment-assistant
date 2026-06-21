@@ -3,6 +3,7 @@ node_modules/
 .next/
 .env*.local
 .vercel/
+.data/
 coverage/
 out/
 tsconfig.tsbuildinfo

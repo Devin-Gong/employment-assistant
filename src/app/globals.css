@@ -67,7 +67,7 @@ button {
   font-weight: 800;
 }
 
-h1 {
+.hero-title {
   max-width: 920px;
   margin: 0;
   font-size: clamp(28px, 4vw, 44px);

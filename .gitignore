@@ -1,4 +1,9 @@
 .superpowers/
 node_modules/
 .next/
+.env*.local
+.vercel/
+coverage/
+out/
 tsconfig.tsbuildinfo
+*.tsbuildinfo

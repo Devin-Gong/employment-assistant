@@ -57,7 +57,14 @@ button {
   border-radius: var(--radius-card);
   background: linear-gradient(135deg, #ffffff 0%, #f4f0ff 58%, #eefbfd 100%);
   box-shadow: var(--shadow-raised);
-  padding: 28px;
+  padding: 22px;
+}
+
+.app-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  gap: 16px;
+  align-items: start;
 }
 
 .eyebrow {
@@ -70,8 +77,8 @@ button {
 .hero-title {
   max-width: 920px;
   margin: 0;
-  font-size: clamp(28px, 4vw, 44px);
-  line-height: 1.18;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.22;
   letter-spacing: 0;
 }
 
@@ -81,6 +88,84 @@ button {
   color: var(--color-muted);
   font-size: 16px;
   line-height: 1.7;
+}
+
+.header-summary {
+  display: grid;
+  gap: 8px;
+}
+
+.header-summary span {
+  border: 1px solid rgba(124, 58, 237, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--color-foreground);
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.workflow-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.workflow-tab {
+  min-height: 64px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  padding: 10px 12px;
+  text-align: left;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.workflow-tab:hover {
+  border-color: rgba(124, 58, 237, 0.55);
+  background: var(--color-surface-raised);
+}
+
+.workflow-tab.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+}
+
+.workflow-tab span,
+.workflow-tab strong {
+  display: block;
+}
+
+.workflow-tab span {
+  color: var(--color-primary-strong);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.workflow-tab strong {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.workflow-panel {
+  margin-top: 16px;
+}
+
+.step-composite {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.step-composite .evidence-drawer {
+  grid-column: 1 / -1;
+  margin-top: 0;
 }
 
 .top-grid,
@@ -463,9 +548,11 @@ textarea {
 }
 
 @media (max-width: 1120px) {
+  .app-header,
   .top-grid,
   .workbench-grid,
-  .company-grid {
+  .company-grid,
+  .step-composite {
     grid-template-columns: 1fr;
   }
 }
@@ -477,6 +564,14 @@ textarea {
 
   .hero-band {
     padding: 20px;
+  }
+
+  .workflow-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .workflow-tab {
+    min-height: 58px;
   }
 
   .idea-card {

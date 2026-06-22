@@ -20,6 +20,7 @@ export default function OpportunityList({ opportunities, selectedId, onSelect }:
             key={opportunity.id}
             className={selectedId === opportunity.id ? "rank-card selected" : "rank-card"}
             type="button"
+            aria-pressed={selectedId === opportunity.id}
             onClick={() => onSelect(opportunity)}
           >
             <strong>{opportunity.title}</strong>

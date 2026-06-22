@@ -21,6 +21,7 @@ export default function IdeaList({ ideas, selectedId, onSelect }: IdeaListProps)
             key={idea.id}
             className={selectedId === idea.id ? "idea-card selected" : "idea-card"}
             type="button"
+            aria-pressed={selectedId === idea.id}
             onClick={() => onSelect(idea)}
           >
             <span className="idea-copy">
